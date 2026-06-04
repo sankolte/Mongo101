@@ -1,0 +1,4 @@
+in show.ejs 
+i can add /user/<%= user.id %>/update in action right coz i hav to 
+just be careful that the app.get which i will be dping in my index.js should have same route right
+bascilaly waha per hum kuch bhi route dal sakte buss it shoild be same as the route used in get methid in index.js

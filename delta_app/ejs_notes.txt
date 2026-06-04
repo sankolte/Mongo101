@@ -1,0 +1,74 @@
+> before this u should know deconstructing or passing values in res.render 
+res.render("home.ejs",(here we can send array , objects , json data as well as normal variable ));
+
+eg,, res.render("home.ejs",{name:"sanskar",age:18,hobby:"who cares"});
+and now is ejs i can use these all stuff
+
+firstly 
+app.set("view engine","ejs");
+app.set("views",(path.join(__dirname,"/views)));   baasically views namke folder me hoge sare ejs files 
+
+<%= %>  this for only showinng output 
+
+eg,,,,,....
+
+app.get("/", (req, res) => {
+    const user = {
+        name: "Sanskar",
+        skills: ["HTML", "CSS", "JavaScript", "Node.js"]
+    };
+
+    res.render("home", { user });
+});
+
+in ejs file 
+<h1> Welcome <%=user.name%> </h1>
+<h2> User has following skills 
+<% user.skills.forEach(skill=>{ %>
+    <% console.log(skill); %>
+<%  }) %>   
+</h2>
+
+or proper tareekka
+<h1>
+<ul> 
+<% user.skills.forEach(skill=>{ %>
+<li> <%= skill %> </li>                        bascially asa samaj here console.log chya thikani <%= %> vaparata
+
+<% }) %>
+
+</ul>
+</h1>
+
+this is one format 
+we can also use
+
+<table>
+  <% users.forEach(u => { %>
+    <tr>
+      <td><%= u.name %></td>
+      <td><%= u.email %></td>
+    </tr>
+  <% }) %>
+</table>
+
+we can also use it with for loop 
+for(let i=0;i<=user.skills.length;i++){
+    same here 
+}
+
+
+WHATS DECONSTRUCTING ??
+
+1. req.params (URL params)
+
+Used when the value is part of the URL.
+
+👉 Route:
+app.get("/user/:id", (req, res) => { 
+    const { id } = req.params;   // 🟢 destructuring           basically req.params named object has id stored right to humne waha sse nikal diya {id}=req.params;
+
+    res.render("profile", { id });
+});
+
+similarly  res.body me se bhi deconstructy karenege .............
